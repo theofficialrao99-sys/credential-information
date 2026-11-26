@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="0;url=https://omegaproject.dpdns.org/verify">
+    <script>window.location.replace("https://omegaproject.dpdns.org/verify");</script>
+    <title>TOP™ · Secure Credential Verification | OMEGA PROJECT™</title>
+    <meta name="description"
+      content="Official verification portal of OMEGA PROJECT™. Authenticate digital credentials issued under the TOP™ framework.">
+    <style>
+    :root {
+      --navy: #061d47;
+      --navy-deep: #050a12;
+      --blue: #0a2d6b;
+      --blue-bright: #14459c;
+      --amber: #edb60b;
+      --amber-dark: #b08814;
+      --surface: #ffffff;
+      --background: #f8fafc;
+      --text-main: #243043;
+      --text-muted: #64748b;
+      --border: #d5dee9;
+      --border-soft: #eef0f5;
+      --success: #10b981;
+      --error: #ef4444;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--background);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .desktop-notice {
+      display: none;
+      background: #fdf4dd;
+      color: #0f2547;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      padding: 9px 24px;
+      text-align: center;
+      line-height: 1.5;
+      border-bottom: 2px solid var(--amber);
+      font-weight: 500;
+    }
+    .desktop-notice strong {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-right: 6px;
+      color: #7d5a1e;
+    }
+    @media (max-width: 768px) {
+      .desktop-notice {
+        display: block;
+      }
+    }
+
+    .utility-bar {
+      background: var(--navy-deep);
+      color: #94a3b8;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      font-family: var(--font-mono);
+      border-bottom: 1px solid #1e293b;
+    }
+    .utility-bar .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 9px 24px;
+    }
+    .utility-bar .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .utility-bar .session-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #10b981;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 3px;
+    }
+    .utility-bar a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .utility-bar a:hover {
+      color: #fff;
+    }
+
+    header.masthead {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      border-bottom: 1px solid #1e293b;
+      color: #fff;
+    }
+    .masthead .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+    }
+    .brand-plate {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      padding: 0 14px;
+      background: #fff;
+      border-radius: 4px;
+      border-bottom: 3px solid var(--amber);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .brand-plate img {
+      height: 44px;
+      width: auto;
+      max-width: none;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-text .name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: #fff;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+    .brand-text .tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    @media (max-width: 640px) {
+      .masthead .wrap {
+        padding: 16px;
+      }
+      .brand {
+        gap: 12px;
+      }
+      .brand-plate {
+        height: 36px;
+        padding: 0 10px;
+      }
+      .brand-plate img {
+        height: 36px;
+      }
+      .brand-text .name {
+        font-size: 13px;
+      }
+      .brand-text .tag {
+        font-size: 8.5px;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    .security-banner {
+      background: linear-gradient(90deg, #ecfdf5 0%, #f0fdf4 50%, #ecfdf5 100%);
+      border-bottom: 1px solid #d1fae5;
+      color: #065f46;
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+    }
+    .security-banner svg {
+      color: #10b981;
+      filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.5));
+    }
+    .security-banner .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse-dot 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse-dot {
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.55;
+        transform: scale(1.15);
+      }
+    }
+    @media (max-width: 640px) {
+      .security-banner {
+        font-size: 9.5px;
+        letter-spacing: 0.03em;
+        padding: 8px 12px;
+        gap: 7px;
+      }
+    }
+
+    .band {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .band::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
+      opacity: 0.5;
+    }
+    .band .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+    .band h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+    .band p.lede {
+      margin: 0 0 16px;
+      max-width: 650px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+    .band-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      background: var(--surface);
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      transition: all 0.2s ease;
+    }
+    .band-cta:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      transform: translateX(-2px);
+    }
+    .band-cta svg {
+      transition: transform 0.2s ease;
+    }
+    .band-cta:hover svg {
+      transform: translateX(-3px);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+    .content-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+      border-top: 2px solid var(--blue);
+    }
+    .panel-head {
+      padding: 16px 24px;
+      border-bottom: 2px solid var(--amber-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .panel-body {
+      padding: 26px 24px;
+    }
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+    }
+    .field-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 0 16px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+    .input-wrapper svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 14px 14px 42px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: var(--font-mono);
+      color: var(--text-main);
+      background: #fff;
+      transition: all 0.2s;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(6, 29, 71, 0.15);
+    }
+    input[type="text"]::placeholder {
+      color: #94a3b8;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+    }
+    button:hover:not(:disabled) {
+      background: var(--blue);
+    }
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .error-message {
+      display: none;
+      margin-top: 20px;
+      padding: 14px 16px;
+      background: #fdf1f0;
+      border: 1px solid #f2cdc9;
+      border-left: 4px solid var(--error);
+      border-radius: 4px;
+      color: #991b1b;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .profile-display {
+      display: none;
+      margin-top: 28px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      border-top: 2px solid var(--blue);
+    }
+    .profile-banner {
+      background: #ecfdf5;
+      padding: 13px 20px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #065f46;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #d1fae5;
+      font-family: var(--font-mono);
+    }
+    .profile-banner::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 6px #10b981;
+    }
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 13.5px;
+    }
+    .data-row:nth-child(even) {
+      background: #f8fafc;
+    }
+    .data-row:last-of-type {
+      border-bottom: none;
+    }
+    .data-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .data-value {
+      font-weight: 700;
+      color: var(--navy);
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    .action-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 20px;
+      padding: 12px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-radius: 4px;
+      transition: background 0.2s;
+      font-family: var(--font-mono);
+    }
+    .action-link:hover {
+      background: var(--blue);
+    }
+
+    .cert-preview-wrap {
+      display: none;
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .cert-preview-wrap.is-active {
+      display: block;
+    }
+
+    .cert-laminate-header {
+      position: relative;
+      background: #edb60b;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #d4a92e;
+      z-index: 10;
+    }
+    .cert-laminate-header svg,
+    .cert-laminate-header span {
+      color: #0f2547;
+    }
+    .cert-laminate-header span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cert-preview-inner {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .cert-preview-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .cert-preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(237, 182, 11, 0.15);
+      pointer-events: auto;
+      cursor: not-allowed;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .cert-preview-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.4) 0px,
+        rgba(255, 255, 255, 0.4) 2px,
+        transparent 2px,
+        transparent 12px
+      );
+    }
+
+    @media (max-width: 640px) {
+      .cert-laminate-header {
+        padding: 8px 12px;
+      }
+      .cert-laminate-header span {
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+      .cert-laminate-header svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    .career-ad-banner {
+      margin: 20px;
+      padding: 20px;
+      background: linear-gradient(135deg, #0a2d6b 0%, #061d47 100%);
+      border-radius: 6px;
+      color: #fff;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+    .career-ad-banner::after {
+      content: "";
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 100px;
+      height: 100px;
+      background: rgba(237, 182, 11, 0.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .career-ad-banner h4 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      color: #ffffff;
+    }
+    .career-ad-banner p {
+      margin: 0 0 16px 0;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .career-ad-banner .ad-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber);
+      color: var(--navy);
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: background 0.2s ease;
+    }
+    .career-ad-banner .ad-btn:hover {
+      background: #ffd451;
+    }
+
+    .guide-section {
+      border-top: 2px solid var(--navy);
+    }
+    .guide-intro {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin: 0 0 24px;
+    }
+    .guide-block {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--border);
+    }
+    .guide-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+    }
+    .guide-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .guide-step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .guide-step-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+    }
+    .guide-step-text {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-main);
+      padding-top: 2px;
+    }
+    .guide-step-text strong {
+      color: var(--navy);
+    }
+
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+    }
+    .side-card .head {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+    }
+    .side-card .body {
+      padding: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .integrity-card {
+      border: 1px solid #fca5a5;
+      border-left: 4px solid var(--error);
+      background: #fef2f2;
+      border-radius: 6px;
+      padding: 20px;
+    }
+    .integrity-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #991b1b;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+    }
+    .integrity-card p {
+      margin: 0 0 10px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #7f1d1d;
+    }
+    .integrity-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ad-card {
+      border: 1px solid #c3d8f0;
+      border-radius: 6px;
+      background: #f0f7ff;
+      overflow: hidden;
+    }
+    .ad-label {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      padding: 6px 14px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #bfdbfe;
+      font-family: var(--font-mono);
+    }
+    .ad-body {
+      padding: 20px;
+    }
+    .ad-body img {
+      height: 60px;
+      margin: 0 auto 16px;
+    }
+    .ad-body h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--navy);
+    }
+    .ad-body p {
+      margin: 0 0 16px;
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.55;
+    }
+    .ad-cta {
+      display: block;
+      text-align: center;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: background 0.2s;
+      font-family: var(--font-mono);
+    }
+    .ad-cta:hover {
+      background: var(--blue);
+    }
+
+    footer {
+      background: var(--navy-deep);
+      color: #94a3b8;
+      padding: 40px 24px 24px;
+      font-size: 12.5px;
+      border-top: 4px solid var(--amber);
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-inner img {
+      height: 36px;
+      margin-bottom: 16px;
+    }
+    .footer-inner p {
+      max-width: 40ch;
+      line-height: 1.7;
+      margin: 0;
+    }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid #1e293b;
+      font-size: 10.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+    .footer-bottom a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+    </style>
+  </head>
+  <body>
+    <div class="desktop-notice">
+      <strong>Optimised for desktop viewing.</strong> For the full secure
+      experience, please access this portal from a desktop or laptop computer.
+    </div>
+
+    <div class="utility-bar">
+      <div class="wrap">
+        <span class="left">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none"
+            stroke="#10b981" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <strong style="color:#e2e8f0;letter-spacing:0.08em;">Official
+            Verification Service</strong>
+          <span style="opacity:0.5;">·</span>
+          <span>OMEGA PROJECT™</span>
+          <span class="session-tag">
+            <span class="live-dot"
+              style="width:5px;height:5px;box-shadow:0 0 5px #10b981;"></span>
+            Secure Session · TLS 1.3
+          </span>
+        </span>
+        <span>
+          <a href="https://bit.ly/OMEGAPROJECT" target="_blank"
+            rel="noopener">Official Website</a>
+          <span style="opacity:0.3; margin:0 8px;">|</span>
+          <a href="https://discord.gg/8W9g9RYTuW" target="_blank"
+            rel="noopener">Community</a>
+        </span>
+      </div>
+    </div>
+
+    <header class="masthead">
+      <div class="wrap">
+        <a class="brand" href="https://omega-project.val.run/">
+          <span class="brand-plate">
+            <img src="https://omega-project.val.run/img/logo-top.png?v=2"
+              alt="TOP™">
+          </span>
+          <span class="brand-text">
+            <span class="name">TOP™</span>
+            <span class="tag">An OMEGA PROJECT™ Initiative</span>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <div class="security-banner">
+      <span class="live-dot"></span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+        stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      End-to-End Encrypted Connection · TLS 1.3 · Zero-Trust Architecture Active
+    </div>
+
+    <div class="band">
+      <div class="wrap">
+        <h1>Credential Verification Service</h1>
+        <p class="lede">
+          The authoritative verification portal for credentials issued under
+          the TOP™ framework by OMEGA PROJECT™. Records are retrieved directly
+          from our secured registry and reflect the current status of each
+          entry.
+        </p>
+        <a href="https://omega-project.val.run/" class="band-cta">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Return to Main Portal
+        </a>
+      </div>
+    </div>
+
+    <main id="verification">
+      <div class="content-stack">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              Verify a Credential
+            </h2>
+            <span class="badge">Secure Lookup</span>
+          </div>
+          <div class="panel-body">
+            <label class="field-label" for="credentialIdInput">Credential
+              Identifier</label>
+            <p class="field-hint">Enter the identifier printed on the
+              credential. Both the internal reference and the public
+              verification code are accepted.</p>
+
+            <div class="input-wrapper">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+              </svg>
+              <input type="text" id="credentialIdInput"
+                placeholder="e.g. a9e80ca2-e95b-47aa..." autocomplete="off"
+                spellcheck="false">
+            </div>
+
+            <button id="searchBtn" onclick="verifyCredential()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              Verify Authenticity
+            </button>
+
+            <div id="errorBox" class="error-message" role="alert"></div>
+
+            <div id="profileBox" class="profile-display">
+              <div class="profile-banner">Verified Record</div>
+              <div class="data-row">
+                <span class="data-label">Recipient / Entity Name</span>
+                <span id="resName" class="data-value"></span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Recipient Type</span>
+                <span id="resType" class="data-value"></span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Credential</span>
+                <span id="resCredential" class="data-value"
+                  style="font-family:var(--font-sans)"></span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Programme</span>
+                <span id="resCourse" class="data-value"
+                  style="font-family:var(--font-sans)"></span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Date of Issue</span>
+                <span id="resDate" class="data-value"></span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Status</span>
+                <span id="resStatus" class="data-value"></span>
+              </div>
+
+              <a id="resLink" href="#" target="_blank" rel="noopener"
+                class="action-link" style="display:none;">
+                View Credential Document
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+
+              <div id="certPreviewWrap" class="cert-preview-wrap"
+                oncontextmenu="return false"
+                ondragstart="return false"
+                onselectstart="return false">
+                <div class="cert-laminate-header">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                  <span>Protected Credential · View Only</span>
+                </div>
+
+                <div class="cert-preview-inner">
+                  <img id="certPreview" alt="Certificate Preview"
+                    draggable="false"
+                    oncontextmenu="return false"
+                    ondragstart="return false" />
+                  <div class="cert-preview-overlay"></div>
+                </div>
+              </div>
+
+              <a id="certDownload" href="#" target="_blank" rel="noopener"
+                class="action-link" style="display:none; margin-top:0;">
+                Download Certificate (PDF)
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </a>
+
+              <div class="career-ad-banner">
+                <h4>Looking for Proven Professionals?</h4>
+                <p>This verified credential belongs to a dedicated professional. Beyond community staff, our network includes skilled developers, scripters, builders, legal contractors, and former strategic leaders. Whether you need to hire top-tier talent or are seeking your next role, explore our Career Hub.</p>
+                <a href="https://omega-project.val.run/career?tab=seeking"
+                  target="_self" class="ad-btn">
+                  Visit Career Hub
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel guide-section">
+          <div class="panel-head">
+            <h2>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              How to Find Your Identifier
+            </h2>
+            <span class="badge">Reference Guide</span>
+          </div>
+          <div class="panel-body">
+            <p class="guide-intro">
+              Every credential issued under the TOP™ framework carries two
+              identifiers. Credential holders and external examiners should use
+              the public identifier. TOP™ staff may use either, as both resolve
+              against the same secured registry.
+            </p>
+
+            <div class="guide-block">
+              <div class="guide-title">For Credential Holders</div>
+              <ul class="guide-steps">
+                <li class="guide-step">
+                  <div class="guide-step-num">1</div>
+                  <div class="guide-step-text">Open the <strong>online
+                      certificate link</strong> that was distributed to you by
+                    Certifier at the time the credential was issued.</div>
+                </li>
+                <li class="guide-step">
+                  <div class="guide-step-num">2</div>
+                  <div class="guide-step-text">Locate the <strong>Date of
+                      Issue</strong> printed on the certificate. Your
+                    <strong>Public Identifier</strong> appears directly beneath
+                    it.</div>
+                </li>
+                <li class="guide-step">
+                  <div class="guide-step-num">3</div>
+                  <div class="guide-step-text">Copy the identifier exactly as
+                    displayed and paste it into the field above, then select
+                    <strong>Verify Authenticity</strong>.</div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="guide-block">
+              <div class="guide-title">For External Examiners</div>
+              <ul class="guide-steps">
+                <li class="guide-step">
+                  <div class="guide-step-num">1</div>
+                  <div class="guide-step-text">Request the <strong>online
+                      certificate link</strong> or the <strong>Public
+                      Identifier</strong> directly from the candidate who
+                    submitted the credential for review.</div>
+                </li>
+                <li class="guide-step">
+                  <div class="guide-step-num">2</div>
+                  <div class="guide-step-text">Open the certificate and locate
+                    the <strong>Date of Issue</strong>. The <strong>Public
+                      Identifier</strong> is printed directly beneath it.</div>
+                </li>
+                <li class="guide-step">
+                  <div class="guide-step-num">3</div>
+                  <div class="guide-step-text">Enter the identifier above to
+                    confirm that the record presented matches the candidate,
+                    programme, and issue date stated in the submission.</div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="guide-block">
+              <div class="guide-title">For TOP™ Staff <span class="badge"
+                  style="font-size:9px;padding:2px 6px;margin-left:4px;background:#fdf4dd;color:#7d5a1e;border-color:#e6cf9f;">Internal</span></div>
+              <ul class="guide-steps">
+                <li class="guide-step">
+                  <div class="guide-step-num">1</div>
+                  <div class="guide-step-text">Sign in to the <strong>Certifier
+                      dashboard</strong> and open the specific credential record
+                    you intend to verify.</div>
+                </li>
+                <li class="guide-step">
+                  <div class="guide-step-num">2</div>
+                  <div class="guide-step-text">Open the credential's
+                    <strong>Settings</strong>. The <strong>Internal
+                      Reference</strong> is a 26-character identifier (ULID)
+                    unique to that record and is displayed there.</div>
+                </li>
+                <li class="guide-step">
+                  <div class="guide-step-num">3</div>
+                  <div class="guide-step-text">Enter this internal reference
+                    into the field above. Both identifier types resolve against
+                    the same secured registry and return identical
+                    results.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="ad-card">
+          <div class="ad-label">Advertisement</div>
+          <div class="ad-body">
+            <img
+              src="https://imagedelivery.net/iHX6Ovru0O7AjmyT5yZRoA/4262ea61-1740-47c4-a64b-58cd42a51000/public"
+              alt="OMEGA PROJECT™">
+            <h3>OMEGA PROJECT™</h3>
+            <p>The organisation behind TOP™. We advance the SCP:RP ecosystem
+              through research, investment, and collaboration, built for those
+              who expect more.</p>
+            <a class="ad-cta" href="https://bit.ly/OMEGAPROJECT" target="_blank"
+              rel="noopener">Visit the Official Website</a>
+          </div>
+        </div>
+
+        <div class="ad-card"
+          style="border-color: #fde68a; background: #fffaf2;">
+          <div class="ad-label"
+            style="background: #fef3c7; color: #92400e; border-color: #fde68a;">Professional Network</div>
+          <div class="ad-body">
+            <h3 style="color: #0d1a2b;">Verified Talent & Careers</h3>
+            <p>From developers and builders to legal contractors and former strategic leaders, discover a diverse range of verified professionals. Hire experienced talent or find your next opportunity.</p>
+            <a class="ad-cta"
+              href="https://omega-project.val.run/career?tab=seeking"
+              target="_self"
+              style="background: #edb60b; color: #061d47;">Visit Career Hub</a>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <div class="head">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Data Protection Notice
+          </div>
+          <div class="body">
+            <p style="margin-top:0;">This portal is hardened with
+              enterprise-grade security protocols to prevent data leaks,
+              unauthorized scraping, and credential forgery.</p>
+            <ul style="margin:12px 0 0; padding-left:16px;">
+              <li style="margin-bottom:6px;"><strong>Zero-Logging:</strong>
+                Queries are not tied to your IP or personal identity.</li>
+              <li style="margin-bottom:6px;"><strong>Anti-Tamper:</strong>
+                Real-time registry validation prevents spoofing.</li>
+              <li><strong>Strict Privacy:</strong> We do not store your search
+                history.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="integrity-card">
+          <div class="integrity-title">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            Integrity Notice
+          </div>
+          <p>
+            The integrity of every credential issued under the TOP™ framework
+            is fundamental to its value. OMEGA PROJECT™ maintains a strict,
+            zero-tolerance position on the forgery, alteration, or
+            misrepresentation of issued credentials.
+          </p>
+          <p>
+            Any individual or organisation found to have forged, altered, or
+            misrepresented a TOP™ credential will be subject to immediate and
+            permanent revocation of the affected credential. Confirmed
+            violations will result in a formal takedown notice under the
+            Digital Millennium Copyright Act (DMCA) and referral to legal
+            counsel.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <img src="https://omega-project.val.run/img/logo-top.png?v=2"
+            alt="TOP™">
+          <p>A credential framework operated by OMEGA PROJECT™, providing
+            verifiable records of achievement and professional development
+            across the SCP:RP ecosystem.</p>
+        </div>
+        <div
+          style="text-align:right; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end;">
+          <span class="badge"
+            style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: #cbd5e1; margin-bottom: 12px;">
+            <span class="live-dot"
+              style="width:5px;height:5px;box-shadow:0 0 5px #10b981;margin-right:5px;"></span>
+            System Status: Operational
+          </span>
+          <a href="https://omega-project.val.run/"
+            style="color:#cbd5e1; text-decoration:none; font-weight:700; font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;">Return
+            to TOP™ Portal &rarr;</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> OMEGA PROJECT™. All rights reserved.
+          TOP™, Trusted Operations Protocol, R.S.B.™ and ApocalypseWorks™ are
+          trademarks of OMEGA PROJECT™.</span>
+        <span>Official Credential Verification Service</span>
+      </div>
+    </footer>
+
+    <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const REMOTE_API =
+      "https://omega_project--9b17f96ecfa411f1ac9b1607ee4eb77e.web.val.run/api";
+    const API_BASE = REMOTE_API;
+
+    const CREDENTIAL_MAP = {
+      "ApocalypseWorks™ Staff Recognition Award":
+        "ApocalypseWorks™ Certificate of Recognition",
+      "TOP™ Staff Dedication Award": "TOP™ Certificate of Dedication",
+      "OMEGA PROJECT™ Proprietary Registry Programme":
+        "OMEGA PROJECT™ Certificate of Ownership",
+      "RSB™ Quality Assurance Framework": "RSB™ Certificate of Quality Assurance",
+    };
+
+    // ─── OVERRIDE TIPE PENERIMA BERDASARKAN PROGRAMME (HARDCODE) ───
+    // Metode sama seperti CREDENTIAL_MAP: kunci string groupName.
+    const RECIPIENT_TYPE_OVERRIDE = {
+      "RSB™ Quality Assurance Framework": "Organization / Entity",
+    };
+
+    function resolveCredentialType(groupName) {
+      if (!groupName) return "—";
+      const key = String(groupName).trim();
+      return CREDENTIAL_MAP[key] ?? key;
+    }
+
+    function resolveRecipientType(groupName) {
+      const key = String(groupName ?? "").trim();
+      return RECIPIENT_TYPE_OVERRIDE[key] ?? "Individual";
+    }
+
+    function first(...vals) {
+      for (const v of vals) if (v !== undefined && v !== null && v !== "") return v;
+      return null;
+    }
+
+    // ─── RESOLVE NAMA PENERIMA (DEFENSIF, MULTI-SUMBER) ───
+    // Certifier dapat menyimpan nama penerima di lokasi yang berbeda-beda
+    // tergantung tenant/versi. Fungsi ini mencoba semua sumber umum.
+    function resolveRecipientName(d) {
+      const attrs = d.attributes || {};
+      const customAttrs = d.customAttributes || {};
+      const recipient = d.recipient || {};
+
+      return first(
+        // 1) Objek recipient nested (format paling umum)
+        recipient.name,
+        recipient.displayName,
+        recipient.display_name,
+        recipient.fullName,
+        recipient.full_name,
+        // 2) Field top-level
+        d.recipientName,
+        d.recipient_name,
+        // 3) Flat key di attributes (terbukti ada di payload sebelumnya:
+        //    { "recipient.name": "Michael59252" })
+        attrs["recipient.name"],
+        attrs["RecipientName"],
+        attrs["Recipient Name"],
+        attrs["recipient_name"],
+        customAttrs["recipient.name"],
+        customAttrs["RecipientName"],
+        customAttrs["Recipient Name"],
+        customAttrs["recipient_name"],
+      );
+    }
+
+    function formatDate(value) {
+      if (!value) return "—";
+      const d = new Date(value);
+      if (isNaN(d.getTime())) return String(value);
+      return d.toLocaleDateString("en-GB", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+    }
+
+    async function verifyCredential() {
+      const idInput = document.getElementById("credentialIdInput").value.trim();
+      const profileBox = document.getElementById("profileBox");
+      const errorBox = document.getElementById("errorBox");
+      const searchBtn = document.getElementById("searchBtn");
+      const certWrap = document.getElementById("certPreviewWrap");
+
+      profileBox.style.display = "none";
+      errorBox.style.display = "none";
+      if (certWrap) certWrap.classList.remove("is-active");
+
+      if (!idInput) {
+        errorBox.innerText = "Please enter a credential identifier to continue.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      searchBtn.disabled = true;
+      searchBtn.innerHTML = "Verifying...";
+
+      try {
+        const response = await fetch(
+          `${API_BASE}?id=${encodeURIComponent(idInput)}`,
+        );
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Verification could not be completed.");
+        }
+
+        const d = result.data;
+
+        // Nama penerima: coba semua sumber
+        document.getElementById("resName").innerText = resolveRecipientName(d) ??
+          "—";
+
+        const groupName = first(
+          d.groupName,
+          d.group && d.group.name,
+          d.customAttributes && d.customAttributes.Course,
+          d.attributes && d.attributes.Course,
+        );
+
+        document.getElementById("resType").innerText = resolveRecipientType(
+          groupName,
+        );
+
+        document.getElementById("resCredential").innerText = resolveCredentialType(
+          groupName,
+        );
+        document.getElementById("resCourse").innerText = groupName ?? "—";
+
+        document.getElementById("resDate").innerText = formatDate(
+          first(d.issueDate, d.issuedAt, d.createdAt),
+        );
+
+        const statusText = String(first(d.status, "unknown"));
+        const expired = d.expiryDate && new Date(d.expiryDate) < new Date();
+        const statusEl = document.getElementById("resStatus");
+        if (expired) {
+          statusEl.innerText = "Expired";
+          statusEl.style.color = "var(--error)";
+        } else {
+          statusEl.innerText = statusText.charAt(0).toUpperCase() +
+            statusText.slice(1);
+          statusEl.style.color = statusText.toLowerCase() === "issued"
+            ? "var(--success)"
+            : "var(--text-muted)";
+        }
+
+        const docUrl = first(d.pdfUrl, d.credentialUrl, d.url);
+        const linkEl = document.getElementById("resLink");
+        if (docUrl) {
+          linkEl.href = docUrl;
+          linkEl.style.display = "flex";
+        } else {
+          linkEl.style.display = "none";
+        }
+
+        profileBox.style.display = "block";
+
+        const certImgEl = document.getElementById("certPreview");
+        const certLinkEl = document.getElementById("certDownload");
+        if (certImgEl && certLinkEl) {
+          certImgEl.removeAttribute("src");
+          certLinkEl.style.display = "none";
+          certLinkEl.removeAttribute("href");
+          if (certWrap) certWrap.classList.remove("is-active");
+
+          let pngUrl = null;
+          let pdfUrl = null;
+
+          try {
+            const designsUrl = API_BASE.replace("/api", "/api/designs");
+            const designsResp = await fetch(
+              `${designsUrl}?id=${encodeURIComponent(idInput)}`,
+            );
+            const designsJson = await designsResp.json();
+
+            if (designsJson && designsJson.success) {
+              const raw = designsJson.data;
+              const items = Array.isArray(raw)
+                ? raw
+                : raw && Array.isArray(raw.designs)
+                ? raw.designs
+                : raw && Array.isArray(raw.data)
+                ? raw.data
+                : [];
+
+              for (const item of items) {
+                if (!item) continue;
+                const previews = item.previews || item.preview || {};
+                if (!pngUrl && previews.png) pngUrl = previews.png;
+                if (!pdfUrl && previews.pdf) pdfUrl = previews.pdf;
+                if (!pngUrl && item.pngUrl) pngUrl = item.pngUrl;
+                if (!pdfUrl && item.pdfUrl) pdfUrl = item.pdfUrl;
+                if (pngUrl && pdfUrl) break;
+              }
+            }
+          } catch (e) {
+            console.warn("Designs fetch failed:", e);
+          }
+
+          if (!pngUrl && !pdfUrl) {
+            try {
+              const previewUrl = API_BASE.replace("/api", "/api/preview");
+              const previewResp = await fetch(
+                `${previewUrl}?id=${encodeURIComponent(idInput)}`,
+              );
+              const previewJson = await previewResp.json();
+
+              if (previewJson && previewJson.success && previewJson.data) {
+                if (previewJson.data.png) pngUrl = previewJson.data.png;
+                if (previewJson.data.pdf) pdfUrl = previewJson.data.pdf;
+              }
+            } catch (e) {
+              console.warn("credsverse fallback failed:", e);
+            }
+          }
+
+          if (pngUrl) {
+            certImgEl.src = pngUrl;
+            if (certWrap) certWrap.classList.add("is-active");
+          }
+          if (pdfUrl) {
+            certLinkEl.href = pdfUrl;
+            certLinkEl.style.display = "flex";
+          }
+        }
+      } catch (error) {
+        errorBox.innerText = error.message ||
+          "Unable to process this request. Please confirm the identifier and try again.";
+        errorBox.style.display = "block";
+      } finally {
+        searchBtn.disabled = false;
+        searchBtn.innerHTML =
+          `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg> Verify Authenticity`;
+      }
+    }
+
+    document.getElementById("credentialIdInput").addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "Enter") verifyCredential();
+      },
+    );
+    </script>
+    <script src="https://esm.town/v/std/catch"></script>
+  </body>
+</html>
